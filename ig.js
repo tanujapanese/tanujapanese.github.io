@@ -13,6 +13,14 @@
   var ios = /iPhone|iPad|iPod/i.test(ua);
   if (!inApp || !ios) return;
 
+  // the box names the app they are in, and that app's menu item
+  var APP = /Instagram/i.test(ua) ? 'Instagram'
+    : /Barcelona/i.test(ua) ? 'Threads'
+    : /TikTok|musical_ly/i.test(ua) ? 'TikTok'
+    : /FBAN|FBAV|FB_IAB/i.test(ua) ? 'Facebook'
+    : 'This app';
+  var MENU = APP === 'TikTok' ? 'Open in browser' : 'Open in external browser';
+
   var css = '' +
     '.igbox-bg{position:fixed;inset:0;background:rgba(40,25,15,.55);display:none;align-items:center;justify-content:center;padding:70px 20px 20px;z-index:99}' +
     '.igbox-bg.show{display:flex}' +
@@ -36,9 +44,9 @@
     '<div class="igbox" role="dialog" aria-modal="true">' +
       '<img src="/img/tanu-hi.png" alt="">' +
       '<h2>Almost there!</h2>' +
-      '<p>Instagram can\'t take you to the App Store from here. Hop over to Safari and Tanu is one tap away.</p>' +
+      '<p>' + APP + ' can\'t take you to the App Store from here. Hop over to Safari and Tanu is one tap away.</p>' +
       '<button class="go">Continue in Safari</button>' +
-      '<p class="help">Didn\'t work? Tap <b>•••</b> at the top, then <b>Open in external browser</b>.</p>' +
+      '<p class="help">Didn\'t work? Tap <b>•••</b> at the top, then <b>' + MENU + '</b>.</p>' +
       '<button class="copy">Copy the App Store link</button>' +
       '<button class="later">Not now</button>' +
     '</div>';
