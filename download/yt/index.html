@@ -24,11 +24,11 @@
   </style>
   <script>
     // This same page is /download, /download/ig, /download/tiktok and
-    // /download/yt. The last three tag the App Store link with a campaign
+    // /download/yt and /download/fb. Those tag the App Store link with a campaign
     // (App Store Connect → Analytics → Campaigns: downloads per platform).
     window.tanuStoreUrl = function () {
-      var CAMPAIGNS = { ig: 'instagram', tiktok: 'tiktok', yt: 'youtube' };
-      var m = location.pathname.match(/\/download\/(ig|tiktok|yt)\b/);
+      var CAMPAIGNS = { ig: 'instagram', tiktok: 'tiktok', yt: 'youtube', fb: 'facebook' };
+      var m = location.pathname.match(/\/download\/(ig|tiktok|yt|fb)\b/);
       return m
         ? 'https://apps.apple.com/app/apple-store/id6822796922?pt=129603514&ct=' + CAMPAIGNS[m[1]] + '&mt=8'
         : 'https://apps.apple.com/app/id6822796922';
