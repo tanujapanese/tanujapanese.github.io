@@ -5,7 +5,9 @@
 // confirm), with the manual steps and a copy-the-link button as backups.
 // <body data-ig-auto> shows the box as soon as the page loads (used by /download).
 (function () {
-  var STORE = 'https://apps.apple.com/app/id6822796922';
+  // /download/ig, /download/tiktok, /download/yt add an App Store campaign tag,
+  // so App Store Connect → Analytics → Campaigns shows downloads per platform
+  var STORE = window.tanuStoreUrl ? window.tanuStoreUrl() : 'https://apps.apple.com/app/id6822796922';
   var ua = navigator.userAgent || '';
   var inApp = /Instagram|FBAN|FBAV|FB_IAB|TikTok|musical_ly|Line\//i.test(ua);
   var ios = /iPhone|iPad|iPod/i.test(ua);

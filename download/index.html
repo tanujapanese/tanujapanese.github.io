@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Download Tanu</title>
   <meta name="apple-itunes-app" content="app-id=6822796922">
-  <link rel="icon" href="../img/favicon.png">
-  <link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
+  <link rel="icon" href="/img/favicon.png">
+  <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
   <meta property="og:title" content="Download Tanu: Learn Japanese from real videos">
   <meta property="og:image" content="https://tanujapanese.github.io/img/icon.png">
   <style>
@@ -22,11 +22,23 @@
     a.store { display: inline-block; background: var(--btn); color: var(--btn-ink); text-decoration: none; font-weight: 700; padding: 14px 26px; border-radius: 14px; }
     .home { display: block; margin-top: 18px; color: var(--muted); font-size: 14px; }
   </style>
-  <script src="../ig.js?v=4"></script>
+  <script>
+    // This same page is /download, /download/ig, /download/tiktok and
+    // /download/yt. The last three tag the App Store link with a campaign
+    // (App Store Connect → Analytics → Campaigns: downloads per platform).
+    window.tanuStoreUrl = function () {
+      var CAMPAIGNS = { ig: 'instagram', tiktok: 'tiktok', yt: 'youtube' };
+      var m = location.pathname.match(/\/download\/(ig|tiktok|yt)\b/);
+      return m
+        ? 'https://apps.apple.com/app/apple-store/id6822796922?pt=129603514&ct=' + CAMPAIGNS[m[1]] + '&mt=8'
+        : 'https://apps.apple.com/app/id6822796922';
+    };
+  </script>
+  <script src="/ig.js?v=5"></script>
 </head>
 <body data-ig-auto>
 <main>
-  <img src="../img/icon.png" alt="Tanu app icon">
+  <img src="/img/icon.png" alt="Tanu app icon">
   <h1>Tanu</h1>
   <p>Learn Japanese from real videos</p>
   <a class="store" href="https://apps.apple.com/app/id6822796922" data-store>Open in the App Store</a>
@@ -36,10 +48,12 @@
   // Outside Instagram and the like, go straight to the App Store.
   // Inside them, ig.js shows the "Open in Safari" box instead.
   (function () {
+    var store = window.tanuStoreUrl();
+    document.querySelector('a.store').href = store;
     var ua = navigator.userAgent || '';
     var inApp = /Instagram|FBAN|FBAV|FB_IAB|TikTok|musical_ly|Line\//i.test(ua);
     var ios = /iPhone|iPad|iPod/i.test(ua);
-    if (!(inApp && ios)) window.location.replace('https://apps.apple.com/app/id6822796922');
+    if (!(inApp && ios)) window.location.replace(store);
   })();
 </script>
 </body>
