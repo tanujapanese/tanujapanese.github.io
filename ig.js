@@ -58,7 +58,8 @@
     bg.querySelector('.go').onclick = function () {
       // Instagram and Threads have their own "open in external browser" link;
       // other in-app browsers get iOS's x-safari- link.
-      var url = location.origin + '/download/';
+      // the same /download page they are on, so /download/ig keeps its tag
+      var url = location.origin + (/^\/download\//.test(location.pathname) ? location.pathname : '/download/');
       if (/Instagram|Barcelona/i.test(ua)) {
         window.location.href = 'instagram://extbrowser/?url=' + encodeURIComponent(url);
       } else {
