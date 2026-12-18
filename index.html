@@ -72,6 +72,10 @@
       box-shadow: 0 24px 60px rgba(63,42,28,.25);
     }
     .phone img { border-radius: 32px; width: 100%; height: auto; }
+    /* on the dark page a black phone needs a lighter rim to stand out */
+    @media (prefers-color-scheme: dark) {
+      .phone { box-shadow: 0 0 0 2px #7a6250, 0 24px 60px rgba(0,0,0,.5); }
+    }
 
     /* feature rows */
     .features { background: var(--bg2); padding: 64px 0; }
@@ -114,10 +118,33 @@
       .feature .mascot { margin: 12px auto 0; }
       .phone { max-width: 250px; }
     }
+    /* top: Tanu's street at sunset, the same art as the app. Same in light and dark. */
+    .top { position: relative; background: #3a2030 url(img/street.jpg) center 62% / cover no-repeat; color: #fff; }
+    .top::before { content: ""; position: absolute; inset: 0;
+      background: linear-gradient(90deg, rgba(28,14,12,.84) 0%, rgba(28,14,12,.66) 38%, rgba(28,14,12,.12) 68%, rgba(28,14,12,.1) 100%); }
+    .top::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 110px;
+      background: linear-gradient(to bottom, transparent, var(--bg2)); }
+    .top > * { position: relative; z-index: 1; }
+    .top .brand, .top header nav a { color: #fff; }
+    .top .hero { padding: 24px 0 96px; }
+    .top .hero h1 { font-size: 64px; letter-spacing: -2px; text-shadow: 0 2px 18px rgba(0,0,0,.35); }
+    .top .hero h1 em { color: #ffa04f; }
+    .top .hero p.lead { color: #ffeeda; max-width: 25em; }
+    .top .store { background: #fff; color: #1c1410; }
+    .top .store-note { color: #f5dcc3; }
+    .top .phone { box-shadow: 0 0 0 2px #7a6250, 0 28px 70px rgba(0,0,0,.55); }
+    .top .hero-art .tanu { filter: drop-shadow(0 12px 16px rgba(0,0,0,.45)); }
+    @media (max-width: 760px) {
+      .top { background-position: 58% center; }
+      .top::before { background: linear-gradient(180deg, rgba(28,14,12,.82) 0%, rgba(28,14,12,.62) 45%, rgba(28,14,12,.1) 75%); }
+      .top .hero { padding: 8px 0 84px; }
+      .top .hero h1 { font-size: 44px; letter-spacing: -1.2px; }
+    }
   </style>
 </head>
 <body>
 
+<div class="top">
 <header>
   <div class="wrap">
     <a class="brand" href="/"><img src="img/icon.png" alt=""><span class="word">tanu<span>.</span></span></a>
@@ -142,6 +169,7 @@
     </div>
   </div>
 </section>
+</div>
 
 <section class="features">
   <div class="wrap">
